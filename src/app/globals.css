@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-ivory: #F7F6F1;
+  --bg-white: #FFFFFF;
+  --brand-forest: #173B31;
+  --brand-charcoal: #202421;
+  --accent-amber: #D99A58;
+  --text-muted: #575D58;
+  --border-soft: #E7E8E2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-ivory);
+    color: var(--brand-charcoal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-ivory);
+    color: var(--brand-charcoal);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    overflow-x: clip;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: #173B31;
+    color: #F7F6F1;
+  }
+
+  :focus-visible {
+    outline: 2px solid #173B31;
+    outline-offset: 2px;
+  }
+
+  [data-theme='dark'] :focus-visible,
+  .focus-on-dark:focus-visible {
+    outline-color: #D99A58;
+  }
+}
+
+/* Smooth anchor offset for sticky navbar */
+section[id],
+div[id] {
+  scroll-margin-top: 5.25rem;
+}
+
+/* Subtle hairline horizontal scrollbar concealment for mobile category tabs inside mockups */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Gentle CSS float for hero product mockup accents (GPU transform only, paused on reduced motion) */
+@keyframes hero-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes hero-float-delayed {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: hero-float-slow 7s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: hero-float-delayed 8.5s ease-in-out 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float-slow,
+  .animate-float-delayed {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
