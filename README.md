@@ -121,7 +121,7 @@ No fake phone numbers, email addresses, or social media URLs are hardcoded. When
 
 | Variable | Required | Description |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical public URL, for example `https://yourdomain.com`. No trailing slash. |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical public URL, `https://loyallmenu.vercel.app`. No trailing slash. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Public business email address |
 | `NEXT_PUBLIC_CONTACT_PHONE` | Optional | Public business phone number |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional | WhatsApp number using international digits only, e.g. `9198XXXXXXXX` |

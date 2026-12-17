@@ -17,7 +17,6 @@ export interface StoredEnquiry {
 }
 
 export interface DeliveryResult {
-  storedLocally: boolean;
   webhookDelivered: boolean;
   deliverySummary: string;
 }
@@ -31,14 +30,6 @@ export function generateReferenceId(): string {
   ].join('');
   const token = randomBytes(3).toString('hex').toUpperCase();
   return `OMN-${datePart}-${token}`;
-}
-
-async function persistToFile(record: StoredEnquiry): Promise<boolean> {
-  const dataDir = path.join(process.cwd(), 'data');
-  const filePath = path.join(dataDir, 'enquiries.jsonl');
-  await mkdir(dataDir, { recursive: true });
-  await appendFile(filePath, `${JSON.stringify(record)}\n`, { encoding: 'utf8', mode: 0o600 });
-  return true;
 }
 
 async function forwardToWebhook(record: StoredEnquiry): Promise<boolean> {
@@ -74,34 +65,15 @@ async function forwardToWebhook(record: StoredEnquiry): Promise<boolean> {
 }
 
 export async function deliverEnquiry(record: StoredEnquiry): Promise<DeliveryResult> {
-  const mode = (process.env.ENQUIRY_STORAGE_MODE || 'file').trim().toLowerCase();
-  let storedLocally = false;
-  let webhookDelivered = false;
+  // Always deliver via webhook
+  const webhookDelivered = await forwardToWebhook(record);
 
-  const wantsFile = mode === 'file' || mode === 'file+webhook';
-  const wantsWebhook = mode === 'webhook' || mode === 'file+webhook';
-
-  if (wantsFile) {
-    storedLocally = await persistToFile(record);
-  }
-
-  if (wantsWebhook) {
-    webhookDelivered = await forwardToWebhook(record);
-    if (!webhookDelivered && !storedLocally) {
-      throw new Error('Enquiry webhook endpoint is not configured.');
-    }
-  }
-
-  if (!storedLocally && !webhookDelivered) {
-    throw new Error(`Unsupported ENQUIRY_STORAGE_MODE: "${mode}".`);
+  if (!webhookDelivered) {
+    throw new Error('Enquiry webhook endpoint is not configured. Set ENQUIRY_WEBHOOK_URL in Vercel env.');
   }
 
   const deliverySummary =
-    storedLocally && webhookDelivered
-      ? 'Recorded and forwarded to the configured team notification channel.'
-      : webhookDelivered
-        ? 'Forwarded to the configured team notification channel.'
-        : 'Saved in the website enquiry log. Keep your reference ID handy when following up.';
+    'Forwarded to the configured team notification channel. Your enquiry has been recorded.';
 
-  return { storedLocally, webhookDelivered, deliverySummary };
+  return { webhookDelivered, deliverySummary };
 }
