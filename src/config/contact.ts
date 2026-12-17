@@ -70,8 +70,6 @@ export function buildEnquirySummaryText(params: {
   message?: string;
 }): string {
   const lines = [
-    `Hello loyallmenu, I would like to enquire about ${params.serviceLabel}.`,
-    '',
     params.referenceId ? `Reference: ${params.referenceId}` : null,
     `Name: ${params.fullName}`,
     `Business: ${params.businessName}`,
